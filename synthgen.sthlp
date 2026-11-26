@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.0.2 09nov2026}{...}
+{* *! version 1.0.2 26nov2026}{...}
 {hi:help synthgen}{...}
 {right:v 1.0.2}
 {hline}
@@ -95,8 +95,11 @@ the count belongs in the data-sharing agreement's synthetic-release clause.
 A synthetic file is a development surface, not a substitute for the real
 analysis, and synthetic does not automatically mean safe: run a
 re-identification scan (for example {helpb riskscan}) on the synthetic file
-before it travels, and state in the sharing agreement that no record
-corresponds to a real person.
+before it travels, inspect the rows the receipt counts as duplicates of a
+real record (a duplicate of a rare source combination is the risky kind), and
+describe in the sharing agreement the generator and the checks you ran.  Do
+not promise that no synthetic record corresponds to a real person unless a
+disclosure assessment of that file supports it.
 
 {pstd}
 Limitations, stated plainly: associations are preserved through rank
