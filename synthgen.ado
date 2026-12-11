@@ -1,7 +1,10 @@
 *! synthgen - generate a rank-preserving synthetic stand-in dataset
-*! v1.0.2 09nov2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
+*! v1.0.3 11dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *!                  Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC <easohns@gmail.com>
-*! v1.0.2: value labels travel through a tempfile (no fixed-name file left
+*! v1.0.3: documentation only. The help, .pkg, and README no longer say the
+*!         output contains none of the source's records: a drawn row can
+*!         match a real record by chance, and the receipt counts those rows.
+*! v1.0.2: value labels pass through a tempfile (no fixed-name file left
 *!         in c(tmpdir), no "file saved" lines); frame() naming the current
 *!         frame and a negative n() are refused up front; the default
 *!         varlist no longer prints a ds listing.

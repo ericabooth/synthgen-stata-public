@@ -1,6 +1,6 @@
 # synthgen
 
-Generate a rank-preserving **synthetic stand-in dataset** in Stata: a file that behaves like the source without containing any of its records, so an outside collaborator can write and test code against realistic data while the real records never leave the secure environment.
+Generate a rank-preserving **synthetic stand-in dataset** in Stata: a file that behaves like the source, so an outside collaborator can write and test code against realistic data while the real records never leave the secure environment. It draws new rows rather than copying source rows, but a drawn row can match a real record by chance, especially when the variables are coarse; each run counts how many do.
 
 ```stata
 sysuse nlsw88, clear
@@ -69,6 +69,7 @@ do test_synthgen.do
 
 ## Changes
 
+- **1.0.3 (2026-12-11):** documentation only. The description no longer says the output contains none of the source's records; a drawn row can match a real record by chance, and each run counts those rows.
 - **1.0.2 (2026-11-09):** value labels are carried through a temporary file,
   so no `synthgen_vl.do` is left in the temp folder and no `file ... saved`
   lines print. `frame()` naming the current frame is refused before any work

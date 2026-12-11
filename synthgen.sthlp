@@ -1,7 +1,7 @@
 {smcl}
-{* *! version 1.0.2 26nov2026}{...}
+{* *! version 1.0.3 11dec2026}{...}
 {hi:help synthgen}{...}
-{right:v 1.0.2}
+{right:v 1.0.3}
 {hline}
 
 {title:Title}
@@ -25,10 +25,12 @@ synthetic rows land.  {it:varlist} defaults to every numeric variable.
 {title:Description}
 
 {pstd}
-{cmd:synthgen} builds a synthetic dataset that behaves like the source without
-containing any of its records, so an outside collaborator can write and test
-code against realistic data while the real records never leave the secure
-environment.
+{cmd:synthgen} builds a synthetic dataset that behaves like the source, so an
+outside collaborator can write and test code against realistic data while the
+real records never leave the secure environment.  It draws new rows rather
+than copying source rows, but a drawn row can match a real record by chance,
+especially when the variables are coarse; each run counts how many do (see
+{help synthgen##receipt:The receipt} below).
 
 {pstd}
 The engine is a Gaussian copula with empirical margins.  Each variable's
@@ -78,6 +80,7 @@ is the source sample size.  A negative number is an error (198).
 {opt noreport} suppresses the utility-and-safety report.
 
 
+{marker receipt}{...}
 {title:The receipt}
 
 {pstd}
