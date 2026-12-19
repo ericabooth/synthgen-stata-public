@@ -1,6 +1,6 @@
 # synthgen
 
-Generate a rank-preserving **synthetic stand-in dataset** in Stata: a file that behaves like the source, so an outside collaborator can write and test code against realistic data while the real records never leave the secure environment. It draws new rows rather than copying source rows, but a drawn row can match a real record by chance, especially when the variables are coarse; each run counts how many do.
+Generate a rank-preserving **synthetic stand-in dataset** in Stata: a file that resembles the source in each variable's distribution and in the rank correlations between variables, so an outside collaborator can write and test code against realistic data while the real records never leave the secure environment. It draws new rows rather than copying source rows, but a drawn row can match a real record by chance, especially when the variables are coarse; each run counts how many do.
 
 ```stata
 sysuse nlsw88, clear
@@ -10,11 +10,11 @@ frame synth: summarize
 
 ## What it does
 
-- **Empirical margins, exactly.** Every synthetic value is a value observed in the source, drawn with the source's frequencies — minimums, maximums, and category codes are always respected, and value/variable labels travel with the file.
-- **Rank correlations preserved.** A Gaussian copula correlates normal scores on the source's complete cases and maps the joint draw back through each variable's empirical quantiles, so Spearman correlations survive.
+- **Empirical margins, exactly.** Every synthetic value is a value observed in the source, drawn with the source's frequencies, so minimums, maximums, and category codes are always respected, and value and variable labels are copied to the synthetic file.
+- **Rank correlations preserved.** A Gaussian copula correlates normal scores on the source's complete cases and maps the joint draw back through each variable's empirical quantiles, so Spearman correlations are preserved.
 - **Missingness re-imposed** per variable (independently; documented limitation).
-- **Loud refusals, no overrides.** String variables are refused (encode categories first); numeric variables whose nonmissing values are all distinct are refused as ID-shaped — synthetic identifiers are a re-identification hazard, not a feature. The rule looks only at distinctness, so a continuous variable whose values happen to be all distinct (for example `price` in `sysuse auto`) is refused too; leave it out of the varlist.
-- **A utility-and-safety receipt** on every run: worst standardized mean gap, worst pairwise rank-correlation gap, and the count of synthetic rows that exactly duplicate a real record — the number a data-sharing agreement's synthetic clause needs.
+- **Input checks with no override.** String variables are refused (encode categories first); numeric variables whose nonmissing values are all distinct are refused as ID-shaped, because synthetic identifiers are a re-identification hazard. The rule looks only at distinctness, so a continuous variable whose values happen to be all distinct (for example `price` in `sysuse auto`) is refused too; leave it out of the varlist.
+- **A utility-and-safety receipt** on every run: worst standardized mean gap, worst pairwise rank-correlation gap, and the count of synthetic rows that exactly duplicate a real record, which is the count to report in a data-sharing agreement's synthetic-release clause.
 
 ## Syntax and options
 
@@ -41,7 +41,7 @@ At least one of `saving()` and `frame()` is required.
 | `r(n)` | synthetic rows generated |
 | `r(k)` | variables synthesized |
 | `r(src_n)` | source observations used |
-| `r(cc_n)` | complete cases behind the correlation structure |
+| `r(cc_n)` | complete cases used to estimate the rank correlations |
 | `r(maxdmean)` | worst standardized mean gap |
 | `r(maxdrho)` | worst pairwise rank-correlation gap |
 | `r(dupes)` | synthetic rows duplicating a real record |

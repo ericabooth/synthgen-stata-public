@@ -19,13 +19,14 @@
 
 {p 4 6 2}
 At least one of {opt saving()} and {opt frame()} is required: state where the
-synthetic rows land.  {it:varlist} defaults to every numeric variable.
+synthetic rows are written.  {it:varlist} defaults to every numeric variable.
 
 
 {title:Description}
 
 {pstd}
-{cmd:synthgen} builds a synthetic dataset that behaves like the source, so an
+{cmd:synthgen} builds a synthetic dataset that resembles the source in each
+variable's distribution and in the rank correlations between variables, so an
 outside collaborator can write and test code against realistic data while the
 real records never leave the secure environment.  It draws new rows rather
 than copying source rows, but a drawn row can match a real record by chance,
@@ -41,15 +42,16 @@ variables is preserved through their rank (Spearman) correlations: normal
 scores are correlated on the source's complete cases, a joint normal sample is
 drawn with that structure, and each margin is mapped back through the source
 variable's empirical quantiles.  Each variable's missing-value share is then
-re-imposed independently.  Value and variable labels are carried across, and
+re-imposed independently.  Value and variable labels are copied over, and
 the data label marks the file as synthetic.
 
 {pstd}
-{cmd:synthgen} refuses two kinds of input loudly, with no override.  String
-variables are refused (encode a category first; a string identifier is a leak,
-not a feature).  Any numeric variable whose nonmissing values are all distinct
-is refused as ID-shaped: synthesizing an identifier manufactures fake people
-with real-looking keys.  The rule looks only at distinctness, so it also
+{cmd:synthgen} stops with an error on two kinds of input, and no option
+overrides the check.  String variables are refused (encode a category first;
+a string identifier would copy real identifiers into the synthetic file).  Any
+numeric variable whose nonmissing values are all distinct is refused as
+ID-shaped: synthesizing an identifier would give fake records real-looking
+keys.  The rule looks only at distinctness, so it also
 refuses a continuous variable whose values happen to be all distinct, such as
 {cmd:price} in {cmd:sysuse auto} or a county-level average; leave such a
 variable out of the varlist.
@@ -66,7 +68,7 @@ drawn.  A leading {cmd:~} is expanded from {cmd:HOME}.
 
 {phang}
 {opt frame(name)} copies the synthetic rows into a frame, replacing it if it
-exists.  It cannot name the current frame, which holds the source data
+exists.  It cannot name the current frame, which contains the source data
 (error 110, checked before any work).
 
 {phang}
@@ -95,17 +97,17 @@ the count belongs in the data-sharing agreement's synthetic-release clause.
 {title:Remarks}
 
 {pstd}
-A synthetic file is a development surface, not a substitute for the real
-analysis, and synthetic does not automatically mean safe: run a
+A synthetic file is for writing and testing code, not a substitute for the
+real analysis, and synthetic does not automatically mean safe: run a
 re-identification scan (for example {helpb riskscan}) on the synthetic file
-before it travels, inspect the rows the receipt counts as duplicates of a
+before you share it, inspect the rows the receipt counts as duplicates of a
 real record (a duplicate of a rare source combination is the risky kind), and
 describe in the sharing agreement the generator and the checks you ran.  Do
 not promise that no synthetic record corresponds to a real person unless a
 disclosure assessment of that file supports it.
 
 {pstd}
-Limitations, stated plainly: associations are preserved through rank
+Limitations: associations are preserved through rank
 correlations, so strongly non-monotone relationships are attenuated;
 missingness is re-imposed independently per variable, so missingness patterns
 that depend on other variables are not reproduced.
@@ -129,7 +131,7 @@ that depend on other variables are not reproduced.
 {synopt:{cmd:r(n)}}synthetic rows generated{p_end}
 {synopt:{cmd:r(k)}}variables synthesized{p_end}
 {synopt:{cmd:r(src_n)}}source observations used{p_end}
-{synopt:{cmd:r(cc_n)}}complete cases behind the correlation structure{p_end}
+{synopt:{cmd:r(cc_n)}}complete cases used to estimate the rank correlations{p_end}
 {synopt:{cmd:r(maxdmean)}}worst standardized mean gap{p_end}
 {synopt:{cmd:r(maxdrho)}}worst pairwise rank-correlation gap{p_end}
 {synopt:{cmd:r(dupes)}}synthetic rows duplicating a real record{p_end}
