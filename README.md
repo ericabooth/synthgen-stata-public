@@ -83,6 +83,14 @@ do test_synthgen.do
   any rows are drawn: an existing file without `replace` is r(602), and any
   other suboption is r(198).
 
+## Companion book
+
+`synthgen` is used in Chapter 14 of:
+
+Booth, E. A., and E. Teas. January 2027. *Applied Program Evaluation Using Stata:
+A Practical Workflow from Data to Deliverables*. Austin, TX: Applied Evidence Press.
+<https://ericabooth.github.io/applied-evaluation-stata/>
+
 ## Authors
 
 Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com)

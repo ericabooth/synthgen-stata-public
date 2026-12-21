@@ -137,6 +137,18 @@ that depend on other variables are not reproduced.
 {synopt:{cmd:r(dupes)}}synthetic rows duplicating a real record{p_end}
 
 
+{title:Companion book}
+
+{pstd}
+{cmd:synthgen} is used in Chapter 14 of:
+
+{phang}
+Booth, E. A., and E. Teas.  January 2027.
+{it:Applied Program Evaluation Using Stata: A Practical Workflow from Data to}
+{it:Deliverables}.  Austin, TX: Applied Evidence Press.
+{browse "https://ericabooth.github.io/applied-evaluation-stata/"}{p_end}
+
+
 {title:Authors}
 
 {pstd}
