@@ -141,7 +141,7 @@ that depend on other variables are not reproduced.
 
 {pstd}
 Eric A. Booth, Sr Researcher, Texas 2036 ({browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}){break}
-Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC
+Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC ({browse "mailto:easohns@gmail.com":easohns@gmail.com})
 
 
 {title:Also see}

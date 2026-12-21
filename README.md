@@ -86,6 +86,7 @@ do test_synthgen.do
 ## Authors
 
 Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com)
-Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC
+
+Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC (easohns@gmail.com)
 
 Issues and PRs welcome.
