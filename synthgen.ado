@@ -1,15 +1,6 @@
 *! synthgen - generate a rank-preserving synthetic stand-in dataset
 *! v1.0.3 11dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *!                  Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC <easohns@gmail.com>
-*! v1.0.3: documentation only. The help, .pkg, and README no longer say the
-*!         output contains none of the source's records: a drawn row can
-*!         match a real record by chance, and the receipt counts those rows.
-*! v1.0.2: value labels pass through a tempfile (no fixed-name file left
-*!         in c(tmpdir), no "file saved" lines); frame() naming the current
-*!         frame and a negative n() are refused up front; the default
-*!         varlist no longer prints a ds listing.
-*! v1.0.1: saving() takes a quoted path with spaces (and , replace), checked
-*!         before any rows are drawn.
 *!
 *! Gaussian-copula engine with empirical margins: each synthetic variable
 *! reproduces its source variable's observed distribution exactly (every
@@ -19,6 +10,13 @@
 *! Returns a utility-and-safety receipt: worst standardized mean gap,
 *! worst rank-correlation gap, and the count of synthetic rows that
 *! duplicate a real record.
+*
+* 1.0.3  11dec2026  documentation update
+* 1.0.2  09nov2026  value labels copied without extra files; frame() must name
+*                   another frame; n() must be positive
+* 1.0.1  09nov2026  saving() accepts paths with spaces and replace, and is checked
+*                   before any rows are drawn
+* 1.0.0  30jul2026  first release
 
 program define synthgen, rclass
     version 16

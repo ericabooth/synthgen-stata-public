@@ -69,19 +69,10 @@ do test_synthgen.do
 
 ## Changes
 
-- **1.0.3 (2026-12-11):** documentation only. The description no longer says the output contains none of the source's records; a drawn row can match a real record by chance, and each run counts those rows.
-- **1.0.2 (2026-11-09):** value labels are carried through a temporary file,
-  so no `synthgen_vl.do` is left in the temp folder and no `file ... saved`
-  lines print. `frame()` naming the current frame is refused before any work
-  (1.0.1 failed with r(110) after drawing). A negative `n()` is r(198). The
-  default varlist no longer prints a `ds` listing. The README gains the
-  options and stored-results tables, and the help and README say plainly that
-  the ID-shaped rule also refuses all-distinct continuous variables.
-- **1.0.1 (2026-11-09):** `saving()` accepts a path with spaces, quoted, with
-  or without `, replace`; 1.0.0 stopped with r(198) ("invalid 'dir'") and
-  wrote nothing. The filename and the `replace` suboption are checked before
-  any rows are drawn: an existing file without `replace` is r(602), and any
-  other suboption is r(198).
+- **1.0.3** (2026-12-11): documentation update. A drawn row can match a real record by chance, and each run counts those rows.
+- **1.0.2** (2026-11-09): value labels are copied without extra files or messages. `frame()` must name a frame other than the current one, and `n()` must be positive. The README lists the options and stored results.
+- **1.0.1** (2026-11-09): `saving()` accepts a path with spaces and `replace`, and is checked before any rows are drawn.
+- **1.0.0** (2026-07-30): first release.
 
 ## Companion book
 
