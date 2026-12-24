@@ -109,7 +109,6 @@ restore
 di as res "TEST 8 OK: n() and saving()"
 
 *--- (8b) saving() with spaces in the path, with and without replace ---------*
-* (v1.0.0 stopped with r(198), "invalid 'dir'", on any path with a space)
 local sgd `"`c(tmpdir)'/synthgen test dir"'
 mata: st_local("hasd", strofreal(direxists(st_local("sgd"))))
 if !`hasd' mkdir `"`sgd'"'
