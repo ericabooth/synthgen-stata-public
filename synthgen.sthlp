@@ -34,11 +34,11 @@ especially when the variables are coarse; each run counts how many do (see
 {help synthgen##receipt:The receipt} below).
 
 {pstd}
-The engine is a Gaussian copula with empirical margins.  Each variable's
-observed distribution is reproduced exactly: every synthetic value is a value
-that occurs in the source, drawn with the source's frequencies, so minimums,
-maximums, and category codes are always respected.  The association between
-variables is preserved through their rank (Spearman) correlations: normal
+The engine is a Gaussian copula with empirical margins.  Every synthetic value
+is a value that occurs in the source, drawn at random with the source's
+frequencies, so minimums, maximums, and category codes are always respected.
+Means and shares differ from the source by chance.  The association between
+variables is approximated through their rank (Spearman) correlations: normal
 scores are correlated on the source's complete cases, a joint normal sample is
 drawn with that structure, and each margin is mapped back through the source
 variable's empirical quantiles.  Each variable's missing-value share is then
@@ -51,7 +51,8 @@ overrides the check.  String variables are refused (encode a category first;
 a string identifier would copy real identifiers into the synthetic file).  Any
 numeric variable whose nonmissing values are all distinct is refused as
 ID-shaped: synthesizing an identifier would give fake records real-looking
-keys.  The rule looks only at distinctness, so it also
+keys.  The rule applies to variables with more than 10 nonmissing values and
+looks only at distinctness, so it also
 refuses a continuous variable whose values happen to be all distinct, such as
 {cmd:price} in {cmd:sysuse auto} or a county-level average; leave such a
 variable out of the varlist.
@@ -76,7 +77,8 @@ exists.  It cannot name the current frame, which contains the source data
 is the source sample size.  A negative number is an error (198).
 
 {phang}
-{opt seed(#)} sets the random-number seed, making the draw reproducible.
+{opt seed(#)} sets the random-number seed, making the draw reproducible.  Give
+a positive integer; 0 or a negative number is ignored.
 
 {phang}
 {opt noreport} suppresses the utility-and-safety report.
@@ -88,7 +90,8 @@ is the source sample size.  A negative number is an error (198).
 {pstd}
 Every run prints (and returns) a utility-and-safety receipt: the worst
 standardized mean gap between source and synthetic variables, the worst gap
-in pairwise rank correlations, and the count of synthetic rows that duplicate
+in pairwise rank correlations, computed on normal scores (ranks turned into
+standard normal values), and the count of synthetic rows that duplicate
 a real record on the synthesized variables.  A duplicate is not automatically
 a leak when the variables are coarse, but it is the first thing to check, and
 the count belongs in the data-sharing agreement's synthetic-release clause.
@@ -107,7 +110,7 @@ not promise that no synthetic record corresponds to a real person unless a
 disclosure assessment of that file supports it.
 
 {pstd}
-Limitations: associations are preserved through rank
+Limitations: associations are approximated through rank
 correlations, so strongly non-monotone relationships are attenuated;
 missingness is re-imposed independently per variable, so missingness patterns
 that depend on other variables are not reproduced.
@@ -133,7 +136,8 @@ that depend on other variables are not reproduced.
 {synopt:{cmd:r(src_n)}}source observations used{p_end}
 {synopt:{cmd:r(cc_n)}}complete cases used to estimate the rank correlations{p_end}
 {synopt:{cmd:r(maxdmean)}}worst standardized mean gap{p_end}
-{synopt:{cmd:r(maxdrho)}}worst pairwise rank-correlation gap{p_end}
+{synopt:{cmd:r(maxdrho)}}worst pairwise rank-correlation gap, on normal
+scores{p_end}
 {synopt:{cmd:r(dupes)}}synthetic rows duplicating a real record{p_end}
 
 

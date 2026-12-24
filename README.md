@@ -10,10 +10,10 @@ frame synth: summarize
 
 ## What it does
 
-- **Empirical margins, exactly.** Every synthetic value is a value observed in the source, drawn with the source's frequencies, so minimums, maximums, and category codes are always respected, and value and variable labels are copied to the synthetic file.
-- **Rank correlations preserved.** A Gaussian copula correlates normal scores on the source's complete cases and maps the joint draw back through each variable's empirical quantiles, so Spearman correlations are preserved.
+- **Empirical margins.** Every synthetic value is a value observed in the source, drawn at random with the source's frequencies, so minimums, maximums, and category codes are always respected, and value and variable labels are copied to the synthetic file. Means and shares differ from the source by chance, and the receipt reports the largest mean gap.
+- **Approximate rank correlations.** A Gaussian copula correlates normal scores on the source's complete cases and maps the joint draw back through each variable's empirical quantiles, so Spearman correlations are approximated, and the receipt reports the largest gap.
 - **Missingness re-imposed** per variable (independently; documented limitation).
-- **Input checks with no override.** String variables are refused (encode categories first); numeric variables whose nonmissing values are all distinct are refused as ID-shaped, because synthetic identifiers are a re-identification hazard. The rule looks only at distinctness, so a continuous variable whose values happen to be all distinct (for example `price` in `sysuse auto`) is refused too; leave it out of the varlist.
+- **Input checks with no override.** String variables are refused (encode categories first); numeric variables whose nonmissing values are all distinct are refused as ID-shaped, because synthetic identifiers are a re-identification hazard. The rule applies to variables with more than 10 nonmissing values and looks only at distinctness, so a continuous variable whose values happen to be all distinct (for example `price` in `sysuse auto`) is refused too; leave it out of the varlist.
 - **A utility-and-safety receipt** on every run: worst standardized mean gap, worst pairwise rank-correlation gap, and the count of synthetic rows that exactly duplicate a real record, which is the count to report in a data-sharing agreement's synthetic-release clause.
 
 ## Syntax and options
@@ -29,7 +29,7 @@ With no varlist, every numeric variable is used.
 | `saving(filename[, replace])` | write the synthetic rows to a `.dta` file (quote a path with spaces) |
 | `frame(name)` | copy the synthetic rows into a frame (not the current frame) |
 | `n(#)` | number of synthetic rows; default (or `n(0)`) is the source size; negative is an error |
-| `seed(#)` | random-number seed, for a reproducible draw |
+| `seed(#)` | random-number seed, for a reproducible draw; a positive integer (0 or a negative number is ignored) |
 | `noreport` | suppress the utility-and-safety receipt |
 
 At least one of `saving()` and `frame()` is required.
@@ -43,7 +43,7 @@ At least one of `saving()` and `frame()` is required.
 | `r(src_n)` | source observations used |
 | `r(cc_n)` | complete cases used to estimate the rank correlations |
 | `r(maxdmean)` | worst standardized mean gap |
-| `r(maxdrho)` | worst pairwise rank-correlation gap |
+| `r(maxdrho)` | worst pairwise rank-correlation gap, computed on normal scores (ranks turned into standard normal values) |
 | `r(dupes)` | synthetic rows duplicating a real record |
 
 ## Install
@@ -98,3 +98,7 @@ Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com)
 Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC (easohns@gmail.com)
 
 Issues and PRs welcome.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
