@@ -49,7 +49,7 @@ At least one of `saving()` and `frame()` is required.
 ## Install
 
 ```stata
-net install synthgen, from("https://raw.githubusercontent.com/ericabooth/synthgen-stata-public/main/") replace force
+net install synthgen, from("https://raw.githubusercontent.com/ericabooth/synthgen-stata-public/main/") replace
 discard
 which synthgen
 help synthgen
