@@ -70,7 +70,7 @@ do test_synthgen.do
 ## Changes
 
 - **1.0.3** (2026-12-11): documentation update. A drawn row can match a real record by chance, and each run counts those rows.
-- **1.0.2** (2026-11-09): value labels are copied without extra files or messages. `frame()` must name a frame other than the current one, and `n()` must be positive. The README lists the options and stored results.
+- **1.0.2** (2026-11-09): value labels are copied without extra files or messages. `frame()` must name a frame other than the current one, and `n()` must not be negative. The README lists the options and stored results.
 - **1.0.1** (2026-11-09): `saving()` accepts a path with spaces and `replace`, and is checked before any rows are drawn.
 - **1.0.0** (2026-07-30): first release.
 
