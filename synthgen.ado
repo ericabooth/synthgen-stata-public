@@ -363,7 +363,8 @@ void _synthgen_labels(string rowvector vars, string scalar landing)
         st_varlabel(vars[j], lab)
         if (rows(val)) {
             st_vlmodify(vl, val, txt)
-            st_varvaluelabel(vars[j], vl)
+            // -label values- also widens the display format to the labels
+            stata("label values " + vars[j] + " " + vl)
         }
         st_framecurrent(cur)
     }
