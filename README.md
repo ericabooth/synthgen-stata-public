@@ -26,7 +26,7 @@ With no varlist, every numeric variable is used.
 
 | Option | Meaning |
 | ------ | ------- |
-| `saving(filename[, replace])` | write the synthetic rows to a `.dta` file (quote a path with spaces) |
+| `saving(filename[, replace])` | write the synthetic rows to a `.dta` file (quote a path with spaces or commas) |
 | `frame(name)` | copy the synthetic rows into a frame (not the current frame) |
 | `n(#)` | number of synthetic rows; default (or `n(0)`) is the source size; negative is an error |
 | `seed(#)` | random-number seed, for a reproducible draw; a positive integer (0 or a negative number is ignored) |
@@ -75,6 +75,7 @@ do test_synthgen.do
 
 ## Changes
 
+- **1.0.7** (2026-12-27): a quoted `saving()` filename may contain a comma.
 - **1.0.6** (2026-12-27): `r(maxdrho)` is missing when no rank correlation can be computed, and `saving()` is written before `frame()` is replaced.
 - **1.0.5** (2026-12-27): constant variables and extended missing values are accepted, and labels are copied character by character. The help file states the minimum number of observations and how ties affect correlations.
 - **1.0.4** (2026-12-25): the data label of the synthetic file says that a row can match a real record.

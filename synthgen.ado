@@ -1,5 +1,5 @@
 *! synthgen - generate a rank-preserving synthetic stand-in dataset
-*! v1.0.6 27dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
+*! v1.0.7 27dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *!                  Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC <easohns@gmail.com>
 *!
 *! Gaussian-copula engine with empirical margins: every synthetic value is
@@ -11,6 +11,7 @@
 *! worst rank-correlation gap, and the count of synthetic rows that
 *! duplicate a real record.
 *
+* 1.0.7  27dec2026  a quoted saving() filename may contain a comma
 * 1.0.6  27dec2026  r(maxdrho) is missing when no rank correlation can be computed;
 *                   saving() is written before frame() is replaced
 * 1.0.5  27dec2026  constant variables and extended missing values are accepted;
@@ -26,7 +27,7 @@
 program define synthgen, rclass
     version 16
     syntax [varlist(numeric default=none)] [if] [in], ///
-        [ SAVing(string) FRame(name) N(integer 0) SEed(integer 0) ///
+        [ SAVing(string asis) FRame(name) N(integer 0) SEed(integer 0) ///
           noREPort ]
 
     * ----- what to synthesize --------------------------------------------
@@ -65,7 +66,7 @@ program define synthgen, rclass
         if substr(`"`macval(sopts)'"', 1, 1) == "," {
             local sopts = strtrim(substr(`"`macval(sopts)'"', 2, .))
         }
-        if `"`macval(sfile)'"' == "" {
+        if `"`macval(sfile)'"' == "" | `"`macval(sfile)'"' == "," {
             di as err "synthgen: saving() needs a filename."
             exit 198
         }
@@ -184,7 +185,7 @@ program define synthgen, rclass
     local maxdrho  = `D'[1,2]
 
     * exact-duplicate check: does any synthetic row equal a real row?
-    tempvar dupe
+    tempvar lnk
     tempname realf
     local dupes 0
     frame put `varlist' if `touse', into(`realf')
@@ -195,10 +196,10 @@ program define synthgen, rclass
         quietly duplicates drop
     }
     frame `landing' {
-        quietly frlink m:1 `varlist', frame(`realf') generate(_sg_lnk)
-        quietly count if !missing(_sg_lnk)
+        quietly frlink m:1 `varlist', frame(`realf') generate(`lnk')
+        quietly count if !missing(`lnk')
         local dupes = r(N)
-        quietly drop _sg_lnk
+        quietly drop `lnk'
     }
     frame drop `realf'
 

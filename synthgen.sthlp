@@ -1,7 +1,7 @@
 {smcl}
-{* *! version 1.0.6 27dec2026}{...}
+{* *! version 1.0.7 27dec2026}{...}
 {hi:help synthgen}{...}
-{right:v 1.0.6}
+{right:v 1.0.7}
 {hline}
 
 {title:Title}
@@ -69,7 +69,7 @@ variable out of the varlist.
 {phang}
 {opt saving(filename[, replace])} writes the synthetic rows to a {bf:.dta}
 file ({bf:.dta} is added when {it:filename} has no extension).  Quote a
-{it:filename} that contains spaces.  {cmd:replace} is the only suboption;
+{it:filename} that contains spaces or commas.  {cmd:replace} is the only suboption;
 without it an existing file is an error (602), checked before any rows are
 drawn.  With it, the named file is overwritten, even if it is the source file, so
 give the synthetic file its own name.  A leading {cmd:~} is expanded from {cmd:HOME}.
