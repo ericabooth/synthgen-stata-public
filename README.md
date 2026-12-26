@@ -11,8 +11,8 @@ frame synth: summarize
 ## What it does
 
 - **Empirical margins.** Every synthetic value is a value observed in the source, drawn at random with the source's frequencies, so minimums, maximums, and category codes are always respected, and value and variable labels are copied to the synthetic file. Means and shares differ from the source by chance, and the receipt reports the largest mean gap.
-- **Approximate rank correlations.** A Gaussian copula correlates normal scores on the source's complete cases and maps the joint draw back through each variable's empirical quantiles, so Spearman correlations are approximated, and the receipt reports the largest gap.
-- **Missingness re-imposed** per variable (independently; documented limitation).
+- **Approximate rank correlations.** A Gaussian copula correlates normal scores on the source's complete cases and maps the joint draw back through each variable's empirical quantiles, so Spearman correlations are approximated, and the receipt reports the largest gap. Correlations that involve a variable with few distinct values come out weaker than in the source.
+- **Missingness re-imposed** per variable, independently of the other variables. Extended missing values become `.`.
 - **Input checks with no override.** String variables are refused (encode categories first); numeric variables whose nonmissing values are all distinct are refused as ID-shaped, because synthetic identifiers are a re-identification hazard. The rule applies to variables with more than 10 nonmissing values and looks only at distinctness, so a continuous variable whose values happen to be all distinct (for example `price` in `sysuse auto`) is refused too; leave it out of the varlist.
 - **A utility-and-safety receipt** on every run: worst standardized mean gap, worst pairwise rank-correlation gap, and the count of synthetic rows that exactly duplicate a real record, which is the count to report in a data-sharing agreement's synthetic-release clause.
 
@@ -69,6 +69,7 @@ do test_synthgen.do
 
 ## Changes
 
+- **1.0.5** (2026-12-27): constant variables and extended missing values are accepted, and labels are copied character by character. The help file states the minimum number of observations and how ties affect correlations.
 - **1.0.4** (2026-12-25): the data label of the synthetic file says that a row can match a real record.
 - **1.0.3** (2026-12-11): documentation update. A drawn row can match a real record by chance, and each run counts those rows.
 - **1.0.2** (2026-11-09): value labels are copied without extra files or messages. `frame()` must name a frame other than the current one, and `n()` must not be negative. The README lists the options and stored results.

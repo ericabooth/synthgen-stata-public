@@ -1,16 +1,18 @@
 *! synthgen - generate a rank-preserving synthetic stand-in dataset
-*! v1.0.4 25dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
+*! v1.0.5 27dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *!                  Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC <easohns@gmail.com>
 *!
-*! Gaussian-copula engine with empirical margins: each synthetic variable
-*! reproduces its source variable's observed distribution exactly (every
-*! synthetic value is an observed value), and the rank (Spearman)
-*! correlations between variables are preserved through a joint normal
-*! draw.  Refuses ID-shaped and string variables loudly, with no override.
+*! Gaussian-copula engine with empirical margins: every synthetic value is
+*! an observed value, drawn with the source's frequencies, and the rank
+*! (Spearman) correlations between variables are approximated through a
+*! joint normal draw.  Refuses ID-shaped and string variables, with no
+*! override.
 *! Returns a utility-and-safety receipt: worst standardized mean gap,
 *! worst rank-correlation gap, and the count of synthetic rows that
 *! duplicate a real record.
 *
+* 1.0.5  27dec2026  constant variables and extended missing values are accepted;
+*                   labels are copied character by character
 * 1.0.4  25dec2026  the data label says that a row can match a real record
 * 1.0.3  11dec2026  documentation update
 * 1.0.2  09nov2026  value labels copied without extra files; frame() must name
@@ -50,9 +52,8 @@ program define synthgen, rclass
     }
 
     * ----- saving(filename [, replace]) ----------------------------------
-    * (v1.0.1) Split the filename from its suboptions and keep it quoted,
-    * so a path with spaces works; v1.0.0 passed the bare text to -save-.
-    * Checked here, before any work, so a bad saving() fails fast.
+    * Split the filename from its suboptions and keep it quoted, so a path
+    * with spaces works.  Checked here, before any work, so a bad saving() fails fast.
     local sfile ""
     local sreplace ""
     if `"`macval(saving)'"' != "" {
@@ -171,20 +172,7 @@ program define synthgen, rclass
     }
 
     * carry labels across so the stand-in reads like the source
-    tempfile vlfile
-    local j = 0
-    foreach v of local varlist {
-        local vlab : variable label `v'
-        local vall : value label `v'
-        frame `landing' {
-            if `"`vlab'"' != "" label variable `v' `"`vlab'"'
-        }
-        if "`vall'" != "" {
-            quietly label save `vall' using `"`vlfile'"', replace
-            frame `landing': quietly do `"`vlfile'"'
-            frame `landing': label values `v' `vall'
-        }
-    }
+    mata: _synthgen_labels(tokens("`varlist'"), "`landing'")
     frame `landing': label data "SYNTHETIC stand-in (synthgen); a row can match a real record"
 
     * ----- utility-and-safety receipt ------------------------------------
@@ -198,7 +186,12 @@ program define synthgen, rclass
     tempname realf
     local dupes 0
     frame put `varlist' if `touse', into(`realf')
-    frame `realf': quietly duplicates drop
+    frame `realf' {
+        foreach v of local varlist {
+            quietly replace `v' = . if missing(`v')
+        }
+        quietly duplicates drop
+    }
     frame `landing' {
         quietly frlink m:1 `varlist', frame(`realf') generate(_sg_lnk)
         quietly count if !missing(_sg_lnk)
@@ -256,6 +249,7 @@ void _synthgen_engine(string scalar vlist, string scalar touse,
 
     vars = tokens(vlist)
     X = st_data(., vars, touse)
+    X = X :/ (X :< .)          // extended missing values become .
     N = rows(X)
     missrate = J(1, K, 0)
 
@@ -284,6 +278,11 @@ void _synthgen_engine(string scalar vlist, string scalar touse,
     }
     else {
         R = correlation(Z[ccidx, .])
+        // a constant variable has no correlation; draw it independently
+        if (hasmissing(R)) {
+            R = editmissing(R, 0)
+            R = R - diag(diagonal(R)) + I(K)
+        }
         // blend toward the identity until the matrix is safely PD
         lambda = 0
         while (min(symeigenvalues(_synthgen_blend(R, lambda))) < 1e-8) {
@@ -340,6 +339,33 @@ real matrix _synthgen_blend(real matrix R, real scalar lambda)
     return((1 - lambda) * R + lambda * I(rows(R)))
 }
 
+// variable labels and value labels, copied without macro expansion
+void _synthgen_labels(string rowvector vars, string scalar landing)
+{
+    string scalar cur, vl, lab
+    real scalar j
+    real colvector val
+    string colvector txt
+
+    cur = st_framecurrent()
+    for (j = 1; j <= cols(vars); j++) {
+        lab = st_varlabel(vars[j])
+        vl = st_varvaluelabel(vars[j])
+        val = J(0, 1, .)
+        txt = J(0, 1, "")
+        if (vl != "") {
+            if (st_vlexists(vl)) st_vlload(vl, val, txt)
+        }
+        st_framecurrent(landing)
+        st_varlabel(vars[j], lab)
+        if (rows(val)) {
+            st_vlmodify(vl, val, txt)
+            st_varvaluelabel(vars[j], vl)
+        }
+        st_framecurrent(cur)
+    }
+}
+
 void _synthgen_receipt(string scalar vlist, string scalar touse,
                        string scalar landing, real scalar K,
                        string scalar D)
@@ -351,6 +377,7 @@ void _synthgen_receipt(string scalar vlist, string scalar touse,
 
     vars = tokens(vlist)
     XS = st_data(., vars, touse)
+    XS = XS :/ (XS :< .)
     string scalar cur
     cur = st_framecurrent()
     st_framecurrent(landing)
@@ -363,7 +390,7 @@ void _synthgen_receipt(string scalar vlist, string scalar touse,
     for (j = 1; j <= K; j++) {
         s = select(XS[., j], XS[., j] :!= .)
         t = select(XT[., j], XT[., j] :!= .)
-        if (rows(s) > 1 & rows(t) > 0) {
+        if (rows(s) > 1 & rows(t) > 0 & min(s) < max(s)) {
             real scalar gap
             gap = abs(mean(t) - mean(s)) / sqrt(variance(s))
             if (gap > dmean) dmean = gap

@@ -1,7 +1,7 @@
 {smcl}
-{* *! version 1.0.4 25dec2026}{...}
+{* *! version 1.0.5 27dec2026}{...}
 {hi:help synthgen}{...}
-{right:v 1.0.4}
+{right:v 1.0.5}
 {hline}
 
 {title:Title}
@@ -42,11 +42,17 @@ variables is approximated through their rank (Spearman) correlations: normal
 scores are correlated on the source's complete cases, a joint normal sample is
 drawn with that structure, and each margin is mapped back through the source
 variable's empirical quantiles.  Each variable's missing-value share is then
-re-imposed independently.  Value and variable labels are copied over, and
-the data label marks the file as synthetic.
+re-imposed independently; extended missing values ({cmd:.a} to {cmd:.z}) become
+{cmd:.} in the synthetic rows.  Value and variable labels are copied over, and
+the data label marks the file as synthetic.  Display formats are not copied, so a
+date shows as a number until you format it.
 
 {pstd}
-{cmd:synthgen} stops with an error on two kinds of input, and no option
+The source needs at least 10 observations and, with more than one variable, at
+least 10 complete cases; otherwise {cmd:synthgen} stops with error 2001.
+
+{pstd}
+{cmd:synthgen} refuses string variables and identifiers, and no option
 overrides the check.  String variables are refused (encode a category first;
 a string identifier would copy real identifiers into the synthetic file).  Any
 numeric variable whose nonmissing values are all distinct is refused as
@@ -111,8 +117,12 @@ disclosure assessment of that file supports it.
 
 {pstd}
 Limitations: associations are approximated through rank
-correlations, so strongly non-monotone relationships are attenuated;
-missingness is re-imposed independently per variable, so missingness patterns
+correlations, so strongly non-monotone relationships are attenuated.  Correlations
+that involve a variable with few distinct values are also weaker than in the
+source, because tied values share one normal score: in a test with 0/1
+variables, a correlation of 0.80 in the source was 0.58 in the synthetic rows.
+{cmd:r(maxdrho)} reports the largest gap.
+Missingness is re-imposed independently per variable, so missingness patterns
 that depend on other variables are not reproduced.
 
 

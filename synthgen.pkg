@@ -1,15 +1,15 @@
 v 3
 d synthgen. Generate a rank-preserving synthetic stand-in dataset.
 d
-d synthgen builds a synthetic dataset that behaves like the source.
+d synthgen builds a synthetic dataset that resembles the source.
 d It draws new rows rather than copying source rows, though a drawn
 d row can match a real record by chance, and each run counts how many
 d do.  Every synthetic value is an observed value, drawn at random
 d with the source's frequencies, so means and shares differ from the
 d source by chance.  The rank (Spearman) correlations between
 d variables are approximated with a Gaussian-copula draw, and each
-d variable's missing share is re-imposed.  Refuses string and
-d ID-shaped variables loudly, with no override.  Every run returns
+d variable's missing share is re-imposed.  String and ID-shaped
+d variables are refused, with no override.  Every run returns
 d a utility-and-safety receipt: worst standardized mean gap, worst
 d rank-correlation gap, and the count of synthetic rows duplicating
 d a real record.
@@ -25,7 +25,7 @@ d
 d Authors: Eric A. Booth, Sr Researcher, Texas 2036
 d          Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC
 d Support: eric.a.booth@gmail.com
-d Distribution-Date: 20261225
+d Distribution-Date: 20261227
 d
 f synthgen.ado
 f synthgen.sthlp
