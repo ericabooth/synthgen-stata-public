@@ -1,18 +1,16 @@
 v 3
-d synthgen. Generate a rank-preserving synthetic stand-in dataset.
+d synthgen: generate a rank-preserving synthetic stand-in dataset
 d
-d synthgen builds a synthetic dataset that resembles the source.
-d It draws new rows rather than copying source rows, though a drawn
-d row can match a real record by chance, and each run counts how many
-d do.  Every synthetic value is an observed value, drawn at random
-d with the source's frequencies, so means and shares differ from the
-d source by chance.  The rank (Spearman) correlations between
-d variables are approximated with a Gaussian-copula draw, and each
-d variable's missing share is re-imposed.  String and ID-shaped
-d variables are refused, with no override.  Every run returns
-d a utility-and-safety receipt: worst standardized mean gap, worst
-d rank-correlation gap, and the count of synthetic rows duplicating
-d a real record.
+d synthgen builds a synthetic dataset that resembles the source, using a
+d Gaussian copula with empirical margins. It draws new rows instead of
+d copying source rows, though a drawn row can match a real record by
+d chance, and each run counts how many do. Every synthetic value is an
+d observed value. Each variable's distribution and missing share are
+d approximately reproduced, and rank correlations are approximated; they
+d are weaker for variables with few distinct values. String and
+d identifier-like variables are refused. Each run reports the largest
+d standardized mean gap, the largest rank-correlation gap, and the number
+d of synthetic rows that duplicate a real record.
 d
 d Requires: Stata 16+.  No Python or other external dependencies.
 d
