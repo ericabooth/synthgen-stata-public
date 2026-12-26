@@ -1,6 +1,6 @@
 # synthgen
 
-Generate a rank-preserving **synthetic stand-in dataset** in Stata: a file that resembles the source in each variable's distribution and in the rank correlations between variables, so an outside collaborator can write and test code against realistic data while the real records never leave the secure environment. It draws new rows rather than copying source rows, but a drawn row can match a real record by chance, especially when the variables are coarse; each run counts how many do.
+Generate a **synthetic dataset** in Stata: a file that resembles the source in each variable's distribution and in the rank correlations between variables, so an outside collaborator can write and test code against realistic data while the real records never leave the secure environment. It draws new rows rather than copying source rows, but a drawn row can match a real record by chance, especially when the variables are coarse; each run counts how many do.
 
 ```stata
 sysuse nlsw88, clear
