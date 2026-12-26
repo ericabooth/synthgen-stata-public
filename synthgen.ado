@@ -60,8 +60,8 @@ program define synthgen, rclass
     local sfile ""
     local sreplace ""
     if `"`macval(saving)'"' != "" {
-        gettoken sfile sopts : saving, parse(",")
-        local sfile = strtrim(`"`macval(sfile)'"')
+        gettoken sfile sopts : saving, parse(",") qed(squoted)
+        if !`squoted' local sfile = strtrim(`"`macval(sfile)'"')
         local sopts = strtrim(`"`macval(sopts)'"')
         if substr(`"`macval(sopts)'"', 1, 1) == "," {
             local sopts = strtrim(substr(`"`macval(sopts)'"', 2, .))
