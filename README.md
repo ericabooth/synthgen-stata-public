@@ -49,6 +49,12 @@ At least one of `saving()` and `frame()` is required.
 ## Install
 
 ```stata
+ssc install synthgen
+```
+
+To install the development version from this repository instead:
+
+```stata
 net install synthgen, from("https://raw.githubusercontent.com/ericabooth/synthgen-stata-public/main/") replace
 discard
 which synthgen
