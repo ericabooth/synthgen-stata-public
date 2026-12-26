@@ -1,5 +1,5 @@
 *==============================================================================*
-* test_synthgen.do -- battery for synthgen v1.0.3
+* test_synthgen.do -- battery for synthgen v1.0.4
 * Run:  stata-mp -b do test_synthgen.do ["/path/to/pkg"]
 * Judge the run by the log: no r(NNN) errors, no "assertion is false".
 *==============================================================================*
@@ -151,5 +151,10 @@ frame s5 {
     }
 }
 di as res "TEST 10 OK: categorical margins stay on observed values"
+
+*--- (11) data label: marks the file as synthetic and says a row can match ----*
+frame s5: local dl : data label
+assert strpos(`"`dl'"', "SYNTHETIC") == 1 & strpos(`"`dl'"', "can match a real record") > 0
+di as res "TEST 11 OK: data label"
 
 di as res _n "ALL TESTS PASSED: synthgen battery complete"

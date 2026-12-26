@@ -1,7 +1,7 @@
 {smcl}
-{* *! version 1.0.3 11dec2026}{...}
+{* *! version 1.0.4 25dec2026}{...}
 {hi:help synthgen}{...}
-{right:v 1.0.3}
+{right:v 1.0.4}
 {hline}
 
 {title:Title}

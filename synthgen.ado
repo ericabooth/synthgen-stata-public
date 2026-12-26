@@ -1,5 +1,5 @@
 *! synthgen - generate a rank-preserving synthetic stand-in dataset
-*! v1.0.3 11dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
+*! v1.0.4 25dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *!                  Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC <easohns@gmail.com>
 *!
 *! Gaussian-copula engine with empirical margins: each synthetic variable
@@ -11,6 +11,7 @@
 *! worst rank-correlation gap, and the count of synthetic rows that
 *! duplicate a real record.
 *
+* 1.0.4  25dec2026  the data label says that a row can match a real record
 * 1.0.3  11dec2026  documentation update
 * 1.0.2  09nov2026  value labels copied without extra files; frame() must name
 *                   another frame; n() must be positive
@@ -184,7 +185,7 @@ program define synthgen, rclass
             frame `landing': label values `v' `vall'
         }
     }
-    frame `landing': label data "SYNTHETIC stand-in (synthgen); no real records"
+    frame `landing': label data "SYNTHETIC stand-in (synthgen); a row can match a real record"
 
     * ----- utility-and-safety receipt ------------------------------------
     tempname D
