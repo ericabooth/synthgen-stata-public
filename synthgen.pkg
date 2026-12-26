@@ -1,5 +1,5 @@
 v 3
-d synthgen: generate a rank-preserving synthetic stand-in dataset
+d synthgen: generate a synthetic dataset that resembles the source data
 d
 d synthgen builds a synthetic dataset that resembles the source, using a
 d Gaussian copula with empirical margins. It draws new rows instead of
