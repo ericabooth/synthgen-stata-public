@@ -43,7 +43,7 @@ At least one of `saving()` and `frame()` is required.
 | `r(src_n)` | source observations used |
 | `r(cc_n)` | complete cases used to estimate the rank correlations |
 | `r(maxdmean)` | worst standardized mean gap |
-| `r(maxdrho)` | worst pairwise rank-correlation gap, computed on normal scores (ranks turned into standard normal values) |
+| `r(maxdrho)` | worst pairwise rank-correlation gap, computed on normal scores (ranks turned into standard normal values); missing when no pair can be compared |
 | `r(dupes)` | synthetic rows duplicating a real record |
 
 ## Install
@@ -75,6 +75,7 @@ do test_synthgen.do
 
 ## Changes
 
+- **1.0.6** (2026-12-27): `r(maxdrho)` is missing when no rank correlation can be computed, and `saving()` is written before `frame()` is replaced.
 - **1.0.5** (2026-12-27): constant variables and extended missing values are accepted, and labels are copied character by character. The help file states the minimum number of observations and how ties affect correlations.
 - **1.0.4** (2026-12-25): the data label of the synthetic file says that a row can match a real record.
 - **1.0.3** (2026-12-11): documentation update. A drawn row can match a real record by chance, and each run counts those rows.

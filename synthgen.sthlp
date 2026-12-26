@@ -1,7 +1,7 @@
 {smcl}
-{* *! version 1.0.5 27dec2026}{...}
+{* *! version 1.0.6 27dec2026}{...}
 {hi:help synthgen}{...}
-{right:v 1.0.5}
+{right:v 1.0.6}
 {hline}
 
 {title:Title}
@@ -71,7 +71,8 @@ variable out of the varlist.
 file ({bf:.dta} is added when {it:filename} has no extension).  Quote a
 {it:filename} that contains spaces.  {cmd:replace} is the only suboption;
 without it an existing file is an error (602), checked before any rows are
-drawn.  A leading {cmd:~} is expanded from {cmd:HOME}.
+drawn.  With it, the named file is overwritten, even if it is the source file, so
+give the synthetic file its own name.  A leading {cmd:~} is expanded from {cmd:HOME}.
 
 {phang}
 {opt frame(name)} copies the synthetic rows into a frame, replacing it if it
@@ -147,7 +148,8 @@ that depend on other variables are not reproduced.
 {synopt:{cmd:r(cc_n)}}complete cases used to estimate the rank correlations{p_end}
 {synopt:{cmd:r(maxdmean)}}worst standardized mean gap{p_end}
 {synopt:{cmd:r(maxdrho)}}worst pairwise rank-correlation gap, on normal
-scores{p_end}
+scores; missing when no pair has a correlation in both the source and the
+synthetic rows (one variable, or constant variables){p_end}
 {synopt:{cmd:r(dupes)}}synthetic rows duplicating a real record{p_end}
 
 

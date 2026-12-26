@@ -1,5 +1,5 @@
 *! synthgen - generate a rank-preserving synthetic stand-in dataset
-*! v1.0.5 27dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
+*! v1.0.6 27dec2026 Eric A. Booth, Sr Researcher, Texas 2036 <eric.a.booth@gmail.com>
 *!                  Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC <easohns@gmail.com>
 *!
 *! Gaussian-copula engine with empirical margins: every synthetic value is
@@ -11,6 +11,8 @@
 *! worst rank-correlation gap, and the count of synthetic rows that
 *! duplicate a real record.
 *
+* 1.0.6  27dec2026  r(maxdrho) is missing when no rank correlation can be computed;
+*                   saving() is written before frame() is replaced
 * 1.0.5  27dec2026  constant variables and extended missing values are accepted;
 *                   labels are copied character by character
 * 1.0.4  25dec2026  the data label says that a row can match a real record
@@ -213,16 +215,16 @@ program define synthgen, rclass
     }
 
     * ----- write the products --------------------------------------------
-    if "`frame'" != "" {
-        capture frame drop `frame'
-        frame copy `landing' `frame'
-        di as txt `"  synthetic rows in frame {bf:`frame'}"'
-    }
     if `"`sfile'"' != "" {
         if "`sreplace'" != "" {
             frame `landing': save `"`macval(sfile)'"', replace
         }
         else frame `landing': save `"`macval(sfile)'"'
+    }
+    if "`frame'" != "" {
+        capture frame drop `frame'
+        frame copy `landing' `frame'
+        di as txt `"  synthetic rows in frame {bf:`frame'}"'
     }
     frame drop `landing'
 
@@ -402,11 +404,14 @@ void _synthgen_receipt(string scalar vlist, string scalar touse,
         if (rows(is) > 0) ZS[is, j] = invnormal((_synthgen_ranks(XS[is, j]) :- 0.5) :/ rows(is))
         if (rows(it) > 0) ZT[it, j] = invnormal((_synthgen_ranks(XT[it, j]) :- 0.5) :/ rows(it))
     }
-    drho = 0
+    drho = .
     if (K > 1) {
         RS = correlation(ZS[selectindex(rowmissing(ZS) :== 0), .])
         RT = correlation(ZT[selectindex(rowmissing(ZT) :== 0), .])
-        drho = max(abs(RS - RT))
+        // the diagonal says nothing; missing when no pair can be compared
+        RS = abs(RS - RT)
+        _diag(RS, .)
+        drho = max(RS)
     }
     st_matrix(D, (dmean, drho))
 }
